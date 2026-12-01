@@ -27,7 +27,8 @@ public class DiscountDAO {
         String sql = "SELECT * FROM Discounts";
         ArrayList<Discount> discounts = new ArrayList<>();
 
-        try (Connection conn = ConnectionDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql);
+        try (Connection conn = ConnectionDB.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 discounts.add(new Discount(rs.getInt("id"), rs.getInt("product_id"),
@@ -91,6 +92,9 @@ public class DiscountDAO {
         }
         if ("%".equals(d.getType()) && d.getAmount() > 100) {
             throw new SQLException("A percentage discount cannot be greater than 100");
+        }
+        if ("€".equals(d.getType()) && d.getAmount() > ProductDAO.get(d.getProductId()).getPrice()) {
+            throw new SQLException("A euro discount cannot be greater than the original price");
         }
     }
 }

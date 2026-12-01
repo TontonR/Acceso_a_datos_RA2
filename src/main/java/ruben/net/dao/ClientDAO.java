@@ -13,13 +13,8 @@ import ruben.net.util.ConnectionDB;
 public class ClientDAO {
 
     public static void insert(Client c) throws SQLException {
-        if (c.getName() == null || c.getName().isBlank()) {
-            throw new SQLException("The client name is required!");
-        }
-        if (c.getEmail() == null || c.getEmail().isBlank()) {
-            throw new SQLException("The client email is required!");
-        }
         String sql = "INSERT INTO Clients (name, email) VALUES (?, ?)";
+        validate(c);
         try (Connection conn = ConnectionDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, c.getName());
             ps.setString(2, c.getEmail());
@@ -31,7 +26,8 @@ public class ClientDAO {
         String sql = "SELECT * FROM Clients";
         ArrayList<Client> clients = new ArrayList<>();
 
-        try (Connection conn = ConnectionDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql);
+        try (Connection conn = ConnectionDB.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 clients.add(new Client(rs.getInt("id"), rs.getString("name"), rs.getString("email")));
@@ -58,13 +54,7 @@ public class ClientDAO {
 
     public static void update(Client c) throws SQLException {
         String sql = "UPDATE Clients SET name = ?, email = ? WHERE id = ?";
-
-        if (c.getName() == null || c.getName().isBlank()) {
-            throw new SQLException("The client name is required!");
-        }
-        if (c.getEmail() == null || c.getEmail().isBlank()) {
-            throw new SQLException("The client email is required!");
-        }
+        validate(c);
 
         try (Connection conn = ConnectionDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, c.getName());
@@ -83,6 +73,15 @@ public class ClientDAO {
         try (Connection conn = ConnectionDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
+        }
+    }
+
+    private static void validate(Client c) throws SQLException {
+        if (c.getName() == null || c.getName().isBlank()) {
+            throw new SQLException("The client name is required!");
+        }
+        if (c.getEmail() == null || c.getEmail().isBlank()) {
+            throw new SQLException("The client email is required!");
         }
     }
 }

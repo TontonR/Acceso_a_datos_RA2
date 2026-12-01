@@ -73,7 +73,8 @@ public class App {
                     case 2 -> addProduct();
                     case 3 -> updateProduct();
                     case 4 -> deleteProduct();
-                    case 0 -> {}
+                    case 0 -> {
+                    }
                     default -> System.out.println("Opció no vàlida.");
                 }
             } catch (SQLException e) {
@@ -99,7 +100,8 @@ public class App {
                     case 2 -> addClient();
                     case 3 -> updateClient();
                     case 4 -> deleteClient();
-                    case 0 -> {}
+                    case 0 -> {
+                    }
                     default -> System.out.println("Opció no vàlida.");
                 }
             } catch (SQLException e) {
@@ -125,7 +127,8 @@ public class App {
                     case 2 -> addDiscount();
                     case 3 -> updateDiscount();
                     case 4 -> deleteDiscount();
-                    case 0 -> {}
+                    case 0 -> {
+                    }
                     default -> System.out.println("Opció no vàlida.");
                 }
             } catch (SQLException e) {
@@ -146,7 +149,8 @@ public class App {
             switch (option) {
                 case 1 -> ConsultesDAO.printOrderTotals();
                 case 2 -> ConsultesDAO.printOrdersByClient(readInt("Id del client: "));
-                case 0 -> {}
+                case 0 -> {
+                }
                 default -> System.out.println("Opció no vàlida.");
             }
         } while (option != 0);
